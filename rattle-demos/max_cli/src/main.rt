@@ -1,0 +1,14 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+//! Demo 5 (binary side): call the verified `maxlib::max` from a dialect main.
+
+#![dialect(Rust)]
+
+use maxlib::max;
+
+fn main() {
+    let a = 12u8;
+    let b = 7u8;
+    println!("max({a}, {b}) = {}", max(a, b));
+}

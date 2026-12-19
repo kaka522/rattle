@@ -1,0 +1,21 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+//! Demo 2: print each command-line argument on its own line.
+//!
+//! Rust dialect, simplified from `rattle/tests/programs/inputs/echo`: the
+//! upstream version attaches an IO contract naming the arguments; this one
+//! keeps the plain dialect form.
+
+#![dialect(Rust)]
+
+use std::env;
+
+fn main() {
+    let mut arguments = env::args();
+    // The first argument is the program name; skip it.
+    let _program = arguments.next();
+    for argument in arguments {
+        println!("{argument}");
+    }
+}

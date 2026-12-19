@@ -1,0 +1,15 @@
+# Copyright 2026 Anthropic PBC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Standalone Bazel module holding the Rattle demo crates.
+
+`local_path_override` points at the upstream checkout next to this folder:
+    E:\\project\\rattle\\rattle\\MODULE.bazel
+"""
+
+bazel_dep(name = "rattle")
+
+local_path_override(
+    module_name = "rattle",
+    path = "../rattle/rattle",
+)

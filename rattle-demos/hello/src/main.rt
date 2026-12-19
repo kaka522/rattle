@@ -1,0 +1,19 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+//! Demo 1: the smallest possible Rattle program.
+//!
+//! Rust dialect (`#![dialect(Rust)]`): no contracts, overflow / out-of-bounds
+//! access panics, and the crate is unconfined so `main` can do IO.
+//! Upstream reference: `rattle/tests/programs/hello/src/main.rt`.
+
+#![dialect(Rust)]
+
+use std::io::{self, Write};
+use std::process::ExitCode;
+
+fn main() -> io::Result<ExitCode> {
+    let text = "hello from Rattle!\n";
+    io::stdout().write_all(text.as_bytes())?;
+    Ok(ExitCode::SUCCESS)
+}

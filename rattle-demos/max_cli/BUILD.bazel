@@ -1,0 +1,12 @@
+# Copyright 2026 Anthropic PBC
+# SPDX-License-Identifier: Apache-2.0
+
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "max_cli",
+    deps = [
+        "@rattle//library/std",
+        "//maxlib",
+    ],
+)

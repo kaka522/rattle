@@ -1,0 +1,17 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+//! Demo 5: a verified library function.
+//!
+//! Plain Rattle (not the Rust dialect): `max` carries an `ensures` contract
+//! stating that the result is the larger of the two inputs. The contract is
+//! written in AnTT (`specs/Lib.antt`) and discharged by the proof in
+//! `proofs/Lib.antt`. Mirrored from `rattle/tests/programs/separate/a`.
+
+#[inline]
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}
